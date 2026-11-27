@@ -1,0 +1,14 @@
+.venv/
+data/REHAB24-6/*
+!data/REHAB24-6/.gitkeep
+models/*.task
+outputs/*
+!outputs/.gitkeep
+!outputs/results_step3_v2.csv
+!outputs/results_step4.csv
+!outputs/dataset_cam17_v2.csv
+__pycache__/
+
+# personal notes (not uploaded)
+*.md
+!README.md
