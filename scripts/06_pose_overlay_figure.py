@@ -6,8 +6,8 @@ It uses repetitions where the dataset says another person is visible in camera 1
 (extra_person_in_cam17 >= 2). On these frames MediaPipe is run again with up to two people.
 A frame is used when one detection matches the skeleton saved in step 1 and the other one
 stands next to that person. The figure draws the saved step 1 skeleton (not a new detection)
-and a yellow box around the second person. Faces are blurred. Exercises without a good frame
-are left out.
+and a yellow box around the second person. Exercises without a good frame are left out.
+Faces are shown as in the public dataset; add --blur-faces to blur them.
 
     python scripts/06_pose_overlay_figure.py --videos data/REHAB24-6/videos --pose outputs/pose/cam17 \
         --seg data/REHAB24-6/Segmentation.csv --model models/pose_landmarker_full.task \
@@ -156,6 +156,7 @@ def main():
     ap.add_argument("--seg", required=True, type=Path)
     ap.add_argument("--model", default=Path("models/pose_landmarker_full.task"), type=Path)
     ap.add_argument("--out", default=Path("figures/fig0_pose_overlay.png"), type=Path)
+    ap.add_argument("--blur-faces", action="store_true", help="blur the faces in the figure")
     args = ap.parse_args()
 
     seg = pd.read_csv(args.seg, sep=None, engine="python")
@@ -183,9 +184,10 @@ def main():
         pts = saved * [w, h]
 
         img = img.copy()
-        blur_face_landmarks(img, saved)
-        blur_face_landmarks(img, other[:, :2])
-        blur_other_faces(img)
+        if args.blur_faces:
+            blur_face_landmarks(img, saved)
+            blur_face_landmarks(img, other[:, :2])
+            blur_other_faces(img)
         ax.imshow(img)
         ax.add_patch(plt.Rectangle((x, y), bw, bh, fill=False, ec="#ffd600", lw=2, ls="dashed"))
         for a_, b_ in BONES:
@@ -204,7 +206,8 @@ def main():
               f"second person box x={x:.0f} y={y:.0f} w={bw:.0f} h={bh:.0f}")
 
     fig.suptitle("MediaPipe Pose (step 1) drawn on the same video frame: it follows the exerciser, "
-                 "not the second person\n(orange = the 12 joints used in the analysis; faces blurred)",
+                 "not the second person\n(orange = the 12 joints used in the analysis"
+                 + ("; faces blurred)" if args.blur_faces else ")"),
                  fontsize=11.5)
     fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=1 - 0.9 / fig.get_figheight(),
                         wspace=0.03, hspace=0.22)

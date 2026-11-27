@@ -67,7 +67,7 @@ who does the exercise, and the second person (yellow box) is not tracked.
 
 ![Pose check on video frames](figures/fig0_pose_overlay.png)
 
-*Orange dots: the 12 joints I use. Yellow box: a second person in the room. Faces are blurred.
+*Orange dots: the 12 joints I use. Yellow box: a second person in the room.
 I show only frames where the second person is clearly separate from the exerciser.*
 
 ### What the movement looks like
